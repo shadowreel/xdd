@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #111;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        video {
+            width: 90%;
+            max-width: 800px;
+            border: 2px solid #fff;
+            border-radius: 8px;
+        }
+        #playAudioBtn {
+            margin-top: 15px;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            background-color: #fbfbfb;
+            color: #000000;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+        }
+        #playAudioBtn:hover {
+            background-color: #ffffff;
+        }
+        #message {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+
+    <video id="miVideo" autoplay loop muted playsinline controlslist="nodownload" oncontextmenu="return false;">
+        Tu navegador no soporta la etiqueta de vídeo.
+    </video>
+
+    <button id="playAudioBtn">Toca para escuchar el audio</button>
+    <div id="message">Si no escuchas sonido, toca el botón arriba.</div>
+
+    <script>
+        const video = document.getElementById('miVideo');
+        const btn = document.getElementById('playAudioBtn');
+        const message = document.getElementById('message');
+
+        // Cargar vídeo usando Blob para ocultar la URL
+        fetch('videos/Messenger_creation_3FFF8C81-92CC-4F8F-8714-5C41BF83F2A6.mp4')
+        .then(response => response.blob())
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            video.src = url;
+
+            // Intentamos reproducir con audio automáticamente
+            video.muted = false;
+            video.volume = 1;
+            video.play().catch(() => {
+                // Si falla (móvil bloquea autoplay con audio)
+                video.muted = true; // mantenemos silencio
+                btn.style.display = 'inline-block';
+            });
+        });
+
+        // Botón para activar audio manual
+        btn.addEventListener('click', () => {
+            video.muted = false;
+            video.volume = 1;
+            video.play();
+            btn.style.display = 'none';
+            message.textContent = "";
+        });
+    </script>
+</body>
+</html>
